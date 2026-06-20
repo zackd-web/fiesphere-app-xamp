@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+@source inline("grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6");
+
+
+/* Paksa generate class yang dipakai secara dinamis */
+@source inline("bg-gradient-to-br from-blue-500 to-indigo-600 bg-blue-500/10 text-blue-600 bg-emerald-500/10 text-emerald-600 bg-amber-500/10 text-amber-600 border-zinc-700/60 tracking-widest tracking-tight animate-in fade-in slide-in-from-top-4");
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    /* Font yang punya karakter */
+    --font-sans: 'Instrument Sans', 'Inter', ui-sans-serif, system-ui;
+
+    /* Brand Identity FieSphere */
+    --color-fiesphere-blue: #1e3a8a;
+    --color-fiesphere-blue-light: #3b82f6;
+    --color-fiesphere-yellow: #fbbf24;
+    
+    /* Override Flux Accent */
+    --color-accent: var(--color-fiesphere-blue);
+    --color-accent-content: var(--color-white);
+
+    /* Skala Font yang lebih besar & readable */
+    --font-size-sm: 0.9375rem;   /* 15px */
+    --font-size-base: 1.0625rem; /* 17px - Biar nggak kekecilan */
+    --font-size-lg: 1.1875rem;   /* 19px */
+}
+
+
+@layer base {
+    :root {
+        /* Bikin UI lebih 'soft' dan modern */
+        --flux-radius: 0.75rem;
+        --flux-border-width: 1.5px;
+        font-size: 120.25%; /* Global scaling up */
+    }
+
+    body {
+        @apply antialiased tracking-tight bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100;
+    }
+}
+
+/* UI Refinement */
+[data-flux-sidebar] {
+    @apply shadow-sm border-zinc-200/80 dark:border-zinc-800/50;
+}
+
+[data-flux-sidebar-item][data-current] {
+    @apply bg-fiesphere-blue/5 text-fiesphere-blue dark:bg-fiesphere-blue-light/10 dark:text-fiesphere-blue-light font-semibold;
+}
+/* Form Styling: Fokus yang lebih subtle, jangan norak */
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-fiesphere-blue/20 dark:ring-fiesphere-blue-light/30 border-fiesphere-blue;
+}
+
+/* Bikin Sidebar Item lebih ganteng pas aktif */
+[data-flux-sidebar-item][data-current] {
+    @apply bg-fiesphere-blue/5 text-fiesphere-blue dark:bg-fiesphere-blue-light/10 dark:text-fiesphere-blue-light font-semibold;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+@layer components {
+  .nav-link {
+    @apply relative inline-block font-semibold;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute left-0 -bottom-1 w-0 h-[2px] bg-fiesphere-blue transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
